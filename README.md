@@ -38,11 +38,11 @@ PPMI_<cohort>/
     <cohort>_cohort_datscan.csv
     <cohort>_cohort_imaging_QA.csv
     mri/
-  group_analysis/
-    mrGrad/
 ```
 
 Subject-level image paths are configured relative to each subject/session folder under `PPMI_analysis/`. See [config/drori2026_config.m](config/drori2026_config.m) for the expected T1w, T2w, PDw, segmentation, ROI-statistic, and mrGrad paths.
+
+The `group_analysis/` directory is used for generated analysis outputs. In particular, `group_analysis/mrGrad/` is created/populated when mrGrad gradient extraction is run.
 
 Before running the pipeline, edit [config/drori2026_config.m](config/drori2026_config.m) so that:
 
@@ -113,4 +113,3 @@ Results/SupplementaryTables/
 
 - This code is project-specific reproduction code, not a general-purpose toolbox.
 - Preprocessing is not performed by this repository; it assumes the required NIfTI files, segmentations, ROI statistics, cohort tables, and mrGrad outputs are already present or can be generated from the configured inputs.
-- Some analyses are computationally expensive, especially cross-validation and permutation testing.
