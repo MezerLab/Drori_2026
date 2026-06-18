@@ -140,7 +140,7 @@ fprintf("ANALYSIS 1: ROI values (%d %s regions)\n",numel(roiNames), segname);
 disp(Results.A1);
 
 if Export
-    tbl_outdir = fullfile(cfg.outdir, "Results/SupplementaryTables");
+    tbl_outdir = fullfile(cfg.outdir, "display_items/SupplementaryTables");
     tbl_num = 1;
     tbl_filename = fullfile(tbl_outdir,[sprintf('Supplementary_Table%d',tbl_num), ...
         '_harmonization_validation_A1.xlsx']);
@@ -202,7 +202,7 @@ disp("ANALYSIS 2: target asymmetry features");
 disp(Results.A2);
 
 if Export
-    tbl_outdir = fullfile(cfg.outdir, "Results/SupplementaryTables");
+    tbl_outdir = fullfile(cfg.outdir, "display_items/SupplementaryTables");
     tbl_num = 2;
     tbl_filename = fullfile(tbl_outdir,[sprintf('Supplementary_Table%d',tbl_num), ...
         '_harmonization_validation_A2.xlsx']);
@@ -263,7 +263,7 @@ disp("ANALYSIS 3: baseline MRI-motor association");
 disp(Results.A3);
 
 if Export
-    tbl_outdir = fullfile(cfg.outdir, "Results/SupplementaryTables");
+    tbl_outdir = fullfile(cfg.outdir, "display_items/SupplementaryTables");
     tbl_num = 3;
     tbl_filename = fullfile(tbl_outdir,[sprintf('Supplementary_Table%d',tbl_num), ...
         '_harmonization_validation_A3.xlsx']);

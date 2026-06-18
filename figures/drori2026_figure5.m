@@ -76,7 +76,7 @@ arrayfun(@(x) set(x,'SizeData', 10), scatterplots);
 
 if Export
     % Save figure
-    fig_dir = fullfile(cfg.outdir,"Results/Figures");
+    fig_dir = fullfile(cfg.outdir,"display_items/Figures");
     if ~exist(fig_dir,'dir')
         mkdir(fig_dir);
     end

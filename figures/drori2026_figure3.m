@@ -346,7 +346,7 @@ end
 
 % Save figure
 if Export
-    fig_dir = fullfile(cfg.outdir,"Results/Figures");
+    fig_dir = fullfile(cfg.outdir,"display_items/Figures");
     if ~exist(fig_dir,'dir')
         mkdir(fig_dir);
     end

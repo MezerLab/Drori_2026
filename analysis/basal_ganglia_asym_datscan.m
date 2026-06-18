@@ -86,7 +86,7 @@ end
 if Export
 
     % save table (Drori 2026 Supplementary Table 3)
-    outdir = fullfile(cfg.outdir, "Results/SupplementaryTables");
+    outdir = fullfile(cfg.outdir, "display_items/SupplementaryTables");
     if ~exist(outdir,"dir")
         mkdir(outdir);
     end

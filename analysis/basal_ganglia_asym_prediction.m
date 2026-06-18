@@ -701,7 +701,7 @@ if EXPORT
     save(analysis_output, "ANALYSIS5");
 
     % save table (Drori 2026 Table 3)
-    outdir = fullfile(cfg.outdir, "Results/Tables");
+    outdir = fullfile(cfg.outdir, "display_items/Tables");
     if ~exist(outdir,"dir")
         mkdir(outdir);
     end

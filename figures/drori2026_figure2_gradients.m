@@ -19,7 +19,7 @@ p_display_name = ["T1w","T2w","PDw"];
 all_rois = {'Putamen', 'GPe'};
 
 cfg = drori2026_config();
-outdir = fullfile(cfg.outdir,'Results');
+outdir = fullfile(cfg.outdir,'display_items');
 
 % -------------------------------------------------------------------------
 % GRADIENT ANALYSIS PER ROI (Drori 2026)

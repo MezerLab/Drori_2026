@@ -7,7 +7,7 @@ function drori2026_figure1_data_harmonization(Export)
 Export = exist("Export", "var") && ~isempty(Export) && Export;
 
 cfg = drori2026_config();
-outdir = fullfile(cfg.outdir,'Results/Figures');
+outdir = fullfile(cfg.outdir,'display_items/Figures');
 
 fignum = 1;
 

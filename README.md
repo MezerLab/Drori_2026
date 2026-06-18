@@ -103,10 +103,10 @@ Typical subdirectories include:
 
 ```text
 analysis_output/
-Results/Figures/
-Results/Tables/
-Results/SupplementaryFigures/
-Results/SupplementaryTables/
+display_items/Figures/
+display_items/Tables/
+display_items/SupplementaryFigures/
+display_items/SupplementaryTables/
 ```
 
 ## Notes

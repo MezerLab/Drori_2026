@@ -62,7 +62,7 @@ ylabel('Absolute PC1 score');
 
 if Export
     % Save figure
-    fig_dir = fullfile(cfg.outdir,"Results/SupplementaryFigures");
+    fig_dir = fullfile(cfg.outdir,"display_items/SupplementaryFigures");
     if ~exist(fig_dir,'dir')
         mkdir(fig_dir);
     end

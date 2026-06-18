@@ -19,7 +19,7 @@ fprintf("%s\n%s\n",footnote,footnote2);
 
 % save table (Drori 2026 Table 1)
 if Export
-    outdir = fullfile(cfg.outdir, "Results/Tables");
+    outdir = fullfile(cfg.outdir, "display_items/Tables");
     if ~exist(outdir,"dir")
         mkdir(outdir);
     end
