@@ -47,16 +47,16 @@ t0 = t(idx_pd & idx_baseline, ["SubjectID", "ResearchGroup", "Visit", "SessionID
 % Missing ROI data
 idx = any(isnan(t0{:,varnames}),1);
 if any(idx)
-    fprintf("\nFollowing ROIs have missing data:\n");
+    fprintf("\nThe following ROIs have missing data:\n");
     disp(varnames(idx));
 end
 % Missing subject data
 idx = any(isnan(t0{:,varnames}),2);
 if any(idx)
-    fprintf("Following subjects have missing data:\n");
-    disp(t0.AnalysisDir(idx));
+    fprintf("The following subjects have missing data:\n");
+    disp(fullfile(string(t0.SubjectID(idx)), t0.SessionID(idx)));
 end
-
+pause(.1);
 % -------------------------------------------------------------------------
 % PrePare output table
 

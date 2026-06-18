@@ -308,7 +308,7 @@ for roi_num = 1:rows
 
         [render_h] = ...
             ppmi_roi_rendering(ROI,ColorMap=ColorMap,...
-            ColorBarTitle=ColorBarTitle,ParentAxis=ax,crange=crange, View=[-90, 0]);
+            ColorBarTitle=ColorBarTitle,ParentAxes=ax,crange=crange, View=[-90, 0]);
 
         render_h.colorbar.FontSize = FontSize.axes;
         render_h.colorbar.Ruler.TickLabelRotation=0;
@@ -383,6 +383,9 @@ if Export
     end
     
     file_name = fullfile(outdir,'Figures',file_name);
+    if ~exist(fileparts(file_name),'dir')
+        mkdir(fileparts(file_name));
+    end
     exportgraphics(fig0,file_name,Resolution=cfg.dpi,BackgroundColor="w");
     close(fig0);
     fprintf("Figure 2 saved in: %s\n",file_name);

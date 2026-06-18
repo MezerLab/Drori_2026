@@ -5,6 +5,8 @@ Export = exist("Export", "var") && ~isempty(Export) && Export;
 force_reanalysis = exist("force_reanalysis", "var") && ...
     ~isempty(force_reanalysis) && force_reanalysis;
 
+cfg = drori2026_config;
+
 ANALYSIS5_b = basal_ganglia_asym_group_diff(force_reanalysis);
 
 y = ANALYSIS5_b.variable;

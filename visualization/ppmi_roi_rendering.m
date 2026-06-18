@@ -101,6 +101,12 @@ end
 % -------------------------------------------------------------------------
 % Create the cortex rendering fig if not exist
 
+% file paths
+mni = '$FSLDIR/data/standard/MNI152_T1_1mm.nii.gz';
+matfile = fullfile(fileparts(ctx_fig),'T1_2MNI_dof6_mat');
+t1_acpc = fullfile(fileparts(ctx_fig),'T1_in_MNI.nii.gz');
+
+
 if ~exist(ctx_fig,'file')
 
     outdir = fileparts(ctx_fig);
@@ -110,11 +116,6 @@ if ~exist(ctx_fig,'file')
 
     if ACPC
         
-        % file paths
-        mni = '$FSLDIR/data/standard/MNI152_T1_1mm.nii.gz';
-        matfile = fullfile(fileparts(ctx_fig),'T1_2MNI_dof6_mat');
-        t1_acpc = fullfile(fileparts(ctx_fig),'T1_in_MNI.nii.gz');
-
         % t1 --> AC-PC
         cmd = sprintf('flirt -in %s -ref %s -out %s -omat %s -dof 6',...
             t1, mni, t1_acpc, matfile);

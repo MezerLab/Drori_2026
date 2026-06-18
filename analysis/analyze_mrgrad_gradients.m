@@ -59,12 +59,11 @@ segname = cfg.(lower(roiname)).segmentation;
 % load mrgrad
 rg_path = fullfile(cfg.(lower(roiname)).mrgrad,sprintf("mrGrad_%s.mat",lower(roiname)));
 
-if exist(rg_path, 'file')
-    RG = load(rg_path).RG;
-else
+if ~exist(rg_path, 'file')
     force_mrgrad = 0;
     generate_mrgrad_gradients(force_mrgrad);
 end
+RG = load(rg_path).RG;
 
 % ---------------------------------------------------------------------
 % Examine mrGrad segmentation (Matlab figure)
@@ -157,7 +156,6 @@ if MAS
     warning("off");
     idx_rightmas = idx_pd & t.UPDRS3_Asym < 0; % right-body, left-putamen
     idx_leftmas = idx_pd & t.UPDRS3_Asym > 0; % left-body, right-putamen
-%     idx_nomas =  idx_pd & t.UPDRS3_Asym == 0; % no asym, avg_putamen
     rg_RightMAS = mrGrad_subset(RG,idx_rightmas);
     rg_LeftMAS = mrGrad_subset(RG,idx_leftmas);
 
@@ -203,7 +201,6 @@ fprintf('-----------------------------------------------------\n');
 for jj = 1:length(parameters)
     y = RG.(roiname).Results.(sprintf("axis1_%s", parameters(jj))).y;
     y = y{ResearchGroup=="Control", :};
-    N = size(y,1);
     z = zscore(y,0,2);
 
     noise_t = std(z,0,1,'omitnan');
@@ -402,8 +399,9 @@ for jj = 1:length(parameters)
     else
         segname0 = segname;
     end
-    tbl_roi = sprintf("%s_%s_mean.csv", parameters(jj), strrep(segname0,'fsl','fslfirst'));
-    tbl_roi = fullfile(cfg.dataset.roi_stats, tbl_roi);
+    tbl_dir = cfg.dataset.roi_stats.corrected;
+    tbl_roi = sprintf("%s_%s_mean.csv", segname0, parameters(jj));
+    tbl_roi = fullfile(tbl_dir, tbl_roi);
 
     if ~exist(tbl_roi, 'file')
         warning('NO STATS TABLE FOR THE PARAMETERxSEGMENTATION. Y-LIMS WERE NOT UPDATED.');
@@ -416,10 +414,10 @@ for jj = 1:length(parameters)
     roi_mean = mean(tbl_roi{:,:},'all');
 
     % Brain parameter std
-    tbl_brain = sprintf("%s_synthstrip_std.csv", parameters(jj));
-    tbl_brain = fullfile(cfg.cohort.dir,"mri",tbl_brain);
+    tbl_brain = sprintf("synthstrip_%s_std.csv", parameters(jj));
+    tbl_brain = fullfile(tbl_dir,tbl_brain);
     tbl_brain = readtable(tbl_brain);
-    intracranial_std = mean(tbl_brain.intracranial,"omitnan");
+    intracranial_std = mean(tbl_brain.Brain_mask(idx_study),"omitnan");
 
     std_f = 0.5;
     param_range = roi_mean + std_f*[-1,1] * intracranial_std;

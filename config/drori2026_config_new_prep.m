@@ -1,0 +1,158 @@
+function cfg = drori2026_config_new_prep()
+
+
+PPMI_ROOT = "/ems/elsc-labs/mezer-a/Mezer-Lab/analysis/PPMI_trio/PPMI";
+STUDY_TABLES_ROOT = "/ems/elsc-labs/mezer-a/Mezer-Lab/analysis/PPMI_trio/Study";
+
+PREP_ROOT = "/ems/elsc-labs/mezer-a/elior.drori/Downloads/PPMI_trio_test";
+COHORT_NAME = "trio";
+
+ANALYSIS_OUT = fullfile(PREP_ROOT, "group_analysis/Drori2026");
+
+% Local MATLAB code dependencies ------------------------------------------
+cfg.code.mrgrad = "/ems/elsc-labs/mezer-a/code/eliordrori_packages/mrGrad";
+cfg.code.boundedline = "/ems/elsc-labs/mezer-a/elior.drori/Documents/MATLAB/functions/kakearney-boundedline-pkg-38e849e";
+cfg.code.vistasoft = "/ems/elsc-labs/mezer-a/elior.drori/Documents/MatlabDownloadedPackages/startup_packages/vistasoft-master/";
+cfg.code.afq = "/ems/elsc-labs/mezer-a/elior.drori/Documents/MatlabDownloadedPackages/startup_packages/AFQ-master";
+cfg.code.combat = "/ems/elsc-labs/mezer-a/elior.drori/Downloads/ComBatHarmonization-master/Matlab";
+% -------------------------------------------------------------------------
+
+cfg.dataset.cohort_name = COHORT_NAME;
+cfg.dataset.dir = PREP_ROOT;
+cfg.dataset.dicom = PPMI_ROOT;
+cfg.dataset.nifti = fullfile(PREP_ROOT, 'PPMI_nifti');
+cfg.dataset.analysis = fullfile(PREP_ROOT, 'PPMI_analysis');
+cfg.dataset.roi_stats.root = fullfile(PREP_ROOT, 'group_analysis/ROI_stats');
+cfg.dataset.roi_stats.corrected = fullfile(cfg.dataset.roi_stats.root,"t1_space/mri_unbias_deg2");
+cfg.dataset.roi_stats.uncorrected = fullfile(cfg.dataset.roi_stats.root,"t1_space");
+
+cfg.dataset.meta = fullfile(PREP_ROOT, "ppmi_metadata.csv");
+cfg.dataset.mrgrad = fullfile(PREP_ROOT, "group_analysis/mrGrad");
+
+cfg.outdir = ANALYSIS_OUT;
+cfg.dpi = 300;
+
+cfg.study.nsd_curated_data = fullfile(STUDY_TABLES_ROOT,"Curated_Data_Cuts/PPMI_Curated_Data_Cut_Public_20251112.xlsx");
+
+cfg.cohort.dir = fullfile(PREP_ROOT,"cohort_tables");
+cfg.cohort.calc_motor = fullfile(cfg.cohort.dir, "calculated", "ppmi_cohort_calc_motor.csv");
+cfg.cohort.calc_disease_duration = fullfile(cfg.cohort.dir, "calculated", "ppmi_cohort_calc_disease_duration.csv");
+cfg.cohort.moca = fullfile(cfg.cohort.dir, "ppmi_cohort_moca.csv");
+cfg.cohort.gba1_lrrk2 = fullfile(cfg.cohort.dir, "ppmi_cohort_gba1_lrrk2.csv");
+cfg.cohort.datscan = fullfile(cfg.cohort.dir, "ppmi_cohort_datscan.csv");
+
+cfg.cohort.data_qa = fullfile(cfg.cohort.dir,"ppmi_cohort_imaging_QA.csv");
+
+cfg.cohort.use_frozen_list = true; % use exact subject records as in Drori 2026
+
+cfg.segmentation.fsl = "t1_space/segmentation/fslfirst/first_all_fast_firstseg.nii.gz";
+cfg.segmentation.fslfirst = cfg.segmentation.fsl;
+cfg.segmentation.dbsegment = "t1_space/segmentation/dbsegment/T1.nii.gz";
+cfg.segmentation.massp = "t1_space/segmentation/massp/ahead2sub_ants/massp2021-parcellation_decade-61to80_2ref.nii.gz";
+cfg.segmentation.synthseg = "t1_space/segmentation/synthseg/synthseg.nii.gz";
+cfg.segmentation.synthstrip = "t1_space/segmentation/synthstrip/T1_brainmask_mask.nii.gz";
+cfg.segmentation.synthstrip_nocsf = "t1_space/segmentation/synthstrip/T1_brainmask_nocsf_mask.nii.gz";
+cfg.segmentation.freesurfer_dir = "t1_space/segmentation/freesurfer/t1_space_outputs";
+cfg.segmentation.erosion_sfx = "_eroded";
+
+cfg.image.t1 = "t1_space/mri_unbias_deg2/T1.nii.gz";
+cfg.image.t2 = "t1_space/mri_unbias_deg2/T2.nii.gz";
+cfg.image.pd = "t1_space/mri_unbias_deg2/PD.nii.gz";
+
+cfg.image_raw.t1 = "t1_space/T1.nii.gz";
+cfg.image_raw.t2 = "t1_space/T2.nii.gz";
+cfg.image_raw.pd = "t1_space/PD.nii.gz";
+
+
+% Putamen
+cfg.putamen.segmentation = 'fslfirst';
+cfg.putamen.labels = [12, 51];
+cfg.putamen.smooth = 0;
+cfg.putamen.nsegments = 10;
+cfg.putamen.pp = 7:9; % post hoc signif: 8-9; post-hoc high mean-abs-beta: 7-9
+cfg.putamen.mrgrad = fullfile(cfg.dataset.mrgrad,...
+   strjoin(["mrgrad","putamen",cfg.putamen.segmentation,cfg.putamen.nsegments],"-")+"seg");
+
+% GPe
+cfg.gpe.segmentation = 'dbsegment';
+cfg.gpe.labels = [4, 5];
+cfg.gpe.smooth = 0;
+cfg.gpe.nsegments = 5;
+cfg.gpe.pgpe = 3:4; % post hoc signif: 3-5; post-hoc high mean-abs-beta: 3-4
+cfg.gpe.mrgrad = fullfile(cfg.dataset.mrgrad,...
+   strjoin(["mrgrad","gpe",cfg.gpe.segmentation,cfg.gpe.nsegments+"seg"],"-"));
+
+% SN
+cfg.sn.segmentation = 'massp';
+cfg.sn.labels = [5, 6];
+
+
+% Hypothesis Basla Gnaglia ROIs
+cfg.basal_ganglia_rois = [
+    "fslfirst_Putamen"          % Putamen using fslfirst (anatomically more correct)
+
+    "freesurfer_Caudate"        % Other subcortical regions using Freesurfer
+    "freesurfer_Accumbens_area" % Other subcortical regions using Freesurfer
+
+    "dbsegment_GP"              % GP whole + subregions using DBSegment
+    "dbsegment_GPe"             % GP whole + subregions using DBSegment
+    "dbsegment_GPi"             % GP whole + subregions using DBSegment
+
+    "massp_SN"                  % SN Area using MASSP
+    "dbsegment_SN"              % SN (small) using DBSegment
+    "dbsegment_SNc"             % SN subregions using DBSegment
+    "dbsegment_SNr"             % SN subregions using DBSegment
+
+    "dbsegment_STN"             % STN using DBSegment
+
+    "PP"                        % mrGrad putamen hotspot
+    "PGPe"                      % mrGrad GPe hotspot
+];
+
+
+% ------------------------------------------------------------------------
+% example subject paths (for visualizations)
+
+% ----------------
+ex = "example1";
+% ----------------
+cfg.(ex).sub = "3105/2011-03-24_13_04_58.0"; % For Figure 2
+cfg.(ex).image = cfg.image;
+
+image_fields = string(fieldnames(cfg.image))';
+for im=image_fields
+    cfg.(ex).image.(im) = fullfile(cfg.dataset.analysis,cfg.(ex).sub,cfg.image.(im));
+end
+segmentation_fields = string(fieldnames(cfg.segmentation))';
+for seg=segmentation_fields
+    cfg.(ex).segmentation.(seg) = fullfile(cfg.dataset.analysis,cfg.(ex).sub,cfg.segmentation.(seg));
+end
+
+cfg.(ex).segmentation.fsl = regexprep(cfg.(ex).segmentation.fsl,...
+        ".nii.gz$",cfg.segmentation.erosion_sfx+".nii.gz"); % use eroded fsl first
+
+cfg.(ex).ctx_rendering_fig = fullfile(cfg.outdir,...
+    sprintf('visualization/cortex_surface_render_%s.fig', strrep(cfg.(ex).sub, "/","_")));
+
+% ----------------
+ex = "example2";
+% ----------------
+cfg.(ex).sub = "3112/2012-05-23_10_29_19.0"; % For figure 3
+cfg.(ex).image = cfg.image;
+
+image_fields = string(fieldnames(cfg.image))';
+for im=image_fields
+    cfg.(ex).image.(im) = fullfile(cfg.dataset.analysis,cfg.(ex).sub,cfg.image.(im));
+end
+segmentation_fields = string(fieldnames(cfg.segmentation))';
+for seg=segmentation_fields
+    cfg.(ex).segmentation.(seg) = fullfile(cfg.dataset.analysis,cfg.(ex).sub,cfg.segmentation.(seg));
+end
+
+cfg.(ex).segmentation.fsl = regexprep(cfg.(ex).segmentation.fsl,...
+        ".nii.gz$",cfg.segmentation.erosion_sfx+".nii.gz"); % use eroded fsl first
+
+cfg.(ex).ctx_rendering_fig = fullfile(cfg.outdir,...
+    sprintf('visualization/cortex_surface_render_%s.fig', strrep(cfg.(ex).sub, "/","_")));
+
+% ------------------------------------------------------------------------

@@ -52,7 +52,7 @@ t = t(idx_study & idx_visit,:);
 % of both n-asyn and dopaminergic dysfunction, and clinical signs/symptoms
 % with progressively increasing severity of functional impairment).
 
-infile = fullfile(cfg.dataset.dir,cfg.study.nsd_curated_data);
+infile = fullfile(cfg.study.nsd_curated_data);
 warning("off");
 nsd_tbl = readtable(infile);
 warning("on");

@@ -3,16 +3,29 @@ function t = load_roi_stats(seg, stat, param, roi)
 
 cfg = drori2026_config();
 
-mri_stat_dir = cfg.dataset.roi_stats;
 
 seg = string(lower(seg));
 stat = string(lower(stat));
 
-filename = strjoin([seg,stat],"_") + ".csv";
 
-if stat~="volume"
-    filename = strjoin([param,filename],"_");
+if endsWith(param,"_uncorrected")
+    param = regexprep(param,"_uncorrected$","");
+    mri_stat_dir = fullfile(cfg.dataset.roi_stats.uncorrected);
+else
+    mri_stat_dir = fullfile(cfg.dataset.roi_stats.corrected);
 end
+
+if stat=="volume"
+    filename = strjoin([seg,stat],"_") + ".csv";
+else
+    filename = strjoin([seg,param,stat],"_") + ".csv";
+end
+
+% filename = strjoin([seg,stat],"_") + ".csv";
+%
+% if stat~="volume"
+%     filename = strjoin([param,filename],"_");
+% end
 
 table_path = fullfile(mri_stat_dir,filename);
 if ~exist(table_path,"file")
@@ -23,6 +36,7 @@ t = readtable(table_path,"TextType","string", "ReadRowNames",true);
 warning("on")
 
 t(:,startsWith(t.Properties.VariableNames,"MRI_")) = [];
+t(:,ismember(t.Properties.VariableNames, ["SubjectID","SessionID"])) = [];
 
 % Rename ROI names to harmonize across segmentations:
 % Replace left, right terms to "Left_", "Right_" across all methods

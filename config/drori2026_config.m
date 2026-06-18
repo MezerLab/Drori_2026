@@ -1,35 +1,93 @@
 function cfg = drori2026_config()
 
-cfg.dataset.cohort_name = "trio";
-cfg.dataset.dir = '/ems/elsc-labs/mezer-a/Mezer-Lab/analysis/PPMI_' + cfg.dataset.cohort_name;
-cfg.dataset.dicom = fullfile(cfg.dataset.dir,'PPMI');
-cfg.dataset.nifti = fullfile(cfg.dataset.dir,'PPMI_nifti');
-cfg.dataset.analysis = fullfile(cfg.dataset.dir,'PPMI_analysis');
-cfg.dataset.roi_stats = fullfile(cfg.dataset.dir,'cohort_tables/mri');
-cfg.dataset.meta = fullfile(cfg.dataset.dir, sprintf("cohort_tables/%s_cohort_meta.csv",cfg.dataset.cohort_name));
-cfg.dataset.mrgrad = fullfile(cfg.dataset.dir, "group_analysis/mrGrad");
+% cfg = drori2026_config_new_prep();
+% return
 
-cfg.outdir = fullfile(cfg.dataset.dir, "group_analysis/Drori2026");
+
+PPMI_ROOT = "/ems/elsc-labs/mezer-a/Mezer-Lab/analysis/PPMI_trio/PPMI";
+STUDY_TABLES_ROOT = "/ems/elsc-labs/mezer-a/Mezer-Lab/analysis/PPMI_trio/Study";
+
+PREP_ROOT = "/ems/elsc-labs/mezer-a/Mezer-Lab/analysis/PPMI_trio";
+COHORT_NAME = "trio";
+
+ANALYSIS_OUT = fullfile(PREP_ROOT, "group_analysis/Drori2026_rep");
+
+% Local MATLAB code dependencies ------------------------------------------
+cfg.code.mrgrad = "/ems/elsc-labs/mezer-a/code/eliordrori_packages/mrGrad";
+cfg.code.boundedline = "/ems/elsc-labs/mezer-a/elior.drori/Documents/MATLAB/functions/kakearney-boundedline-pkg-38e849e";
+cfg.code.vistasoft = "/ems/elsc-labs/mezer-a/elior.drori/Documents/MatlabDownloadedPackages/startup_packages/vistasoft-master/";
+cfg.code.afq = "/ems/elsc-labs/mezer-a/elior.drori/Documents/MatlabDownloadedPackages/startup_packages/AFQ-master";
+cfg.code.combat = "/ems/elsc-labs/mezer-a/elior.drori/Downloads/ComBatHarmonization-master/Matlab";
+% -------------------------------------------------------------------------
+
+cfg.dataset.cohort_name = COHORT_NAME;
+cfg.dataset.dir = PREP_ROOT;
+cfg.dataset.dicom = PPMI_ROOT;
+cfg.dataset.nifti = fullfile(PREP_ROOT, 'PPMI_nifti');
+cfg.dataset.analysis = fullfile(PREP_ROOT, 'PPMI_analysis');
+
+% -------------------------------------------------------------------------
+% NEW CONFIG 2026/06/15
+cfg.dataset.roi_stats.root = fullfile(PREP_ROOT, 'group_analysis/ROI_stats');
+cfg.dataset.roi_stats.corrected = fullfile(cfg.dataset.roi_stats.root,"t1_space/mri_unbias_deg2");
+cfg.dataset.roi_stats.uncorrected = fullfile(cfg.dataset.roi_stats.root,"t1_space");
+
+cfg.dataset.meta = fullfile(PREP_ROOT, "ppmi_metadata.csv");
+cfg.dataset.mrgrad = fullfile(PREP_ROOT, "group_analysis/mrGrad");
+
+cfg.outdir = ANALYSIS_OUT;
 cfg.dpi = 300;
 
-cfg.study.nsd_curated_data = fullfile(cfg.dataset.dir,"Study/Curated_Data_Cuts/PPMI_Curated_Data_Cut_Public_20251112.xlsx");
+cfg.study.nsd_curated_data = fullfile(STUDY_TABLES_ROOT,"Curated_Data_Cuts/PPMI_Curated_Data_Cut_Public_20251112.xlsx");
 
-cfg.cohort.dir = fullfile(cfg.dataset.dir,"cohort_tables");
-cfg.cohort.calc_motor = fullfile(cfg.cohort.dir, sprintf("%s_cohort_calc_motor.csv",cfg.dataset.cohort_name));
-cfg.cohort.calc_disease_duration = fullfile(cfg.cohort.dir, sprintf("%s_cohort_calc_disease_duration.csv",cfg.dataset.cohort_name));
-cfg.cohort.moca = fullfile(cfg.cohort.dir, sprintf("%s_cohort_moca.csv",cfg.dataset.cohort_name));
-cfg.cohort.gba1_lrrk2 = fullfile(cfg.cohort.dir, sprintf("%s_cohort_gba1_lrrk2.csv",cfg.dataset.cohort_name));
-cfg.cohort.datscan = fullfile(cfg.cohort.dir, sprintf("%s_cohort_datscan.csv",cfg.dataset.cohort_name));
+cfg.cohort.dir = fullfile(PREP_ROOT,"cohort_tables");
+cfg.cohort.calc_motor = fullfile(cfg.cohort.dir, "calculated", "ppmi_cohort_calc_motor.csv");
+cfg.cohort.calc_disease_duration = fullfile(cfg.cohort.dir, "calculated", "ppmi_cohort_calc_disease_duration.csv");
+cfg.cohort.moca = fullfile(cfg.cohort.dir, "ppmi_cohort_moca.csv");
+cfg.cohort.gba1_lrrk2 = fullfile(cfg.cohort.dir, "ppmi_cohort_gba1_lrrk2.csv");
+cfg.cohort.datscan = fullfile(cfg.cohort.dir, "ppmi_cohort_datscan.csv");
 
-cfg.cohort.data_qa = fullfile(cfg.cohort.dir,sprintf("%s_cohort_imaging_QA.csv",cfg.dataset.cohort_name));
+cfg.cohort.data_qa = fullfile(cfg.cohort.dir,"ppmi_cohort_imaging_QA.csv");
+
+cfg.cohort.use_frozen_list = true; % use exact subject records as in Drori 2026
+
+% -------------------------------------------------------------------------
+% % OLD CONFIG
+% cfg.dataset.roi_stats.root = fullfile(cfg.dataset.dir,'cohort_tables/mri');
+% cfg.dataset.roi_stats.corrected = cfg.dataset.roi_stats.root;
+% cfg.dataset.roi_stats.uncorrected = cfg.dataset.roi_stats.root;
+%
+% cfg.dataset.meta = fullfile(cfg.dataset.dir, sprintf("cohort_tables_/%s_cohort_meta.csv",cfg.dataset.cohort_name));
+% cfg.dataset.mrgrad = fullfile(cfg.dataset.dir, "group_analysis/mrGrad");
+%
+% cfg.outdir = fullfile(cfg.dataset.dir, "group_analysis/Drori2026");
+% cfg.dpi = 300;
+%
+% cfg.study.nsd_curated_data = fullfile(cfg.dataset.dir,"Study/Curated_Data_Cuts/PPMI_Curated_Data_Cut_Public_20251112.xlsx");
+%
+% cfg.cohort.dir = fullfile(cfg.dataset.dir,"cohort_tables_");
+% cfg.cohort.calc_motor = fullfile(cfg.cohort.dir, sprintf("%s_cohort_calc_motor.csv",cfg.dataset.cohort_name));
+% cfg.cohort.calc_disease_duration = fullfile(cfg.cohort.dir, sprintf("%s_cohort_calc_disease_duration.csv",cfg.dataset.cohort_name));
+% cfg.cohort.moca = fullfile(cfg.cohort.dir, sprintf("%s_cohort_moca.csv",cfg.dataset.cohort_name));
+% cfg.cohort.gba1_lrrk2 = fullfile(cfg.cohort.dir, sprintf("%s_cohort_gba1_lrrk2.csv",cfg.dataset.cohort_name));
+% cfg.cohort.datscan = fullfile(cfg.cohort.dir, sprintf("%s_cohort_datscan.csv",cfg.dataset.cohort_name));
+%
+% cfg.cohort.data_qa = fullfile(cfg.cohort.dir,sprintf("%s_cohort_imaging_QA.csv",cfg.dataset.cohort_name));
+%
+% cfg.cohort.use_frozen_list = false; % use exact subject records as in Drori 2026
+
+% -------------------------------------------------------------------------
+
 
 cfg.segmentation.fsl = "t1_space/segmentation/fslfirst/first_all_fast_firstseg.nii.gz";
+cfg.segmentation.fslfirst = cfg.segmentation.fsl;
 cfg.segmentation.dbsegment = "t1_space/segmentation/dbsegment/T1.nii.gz";
 cfg.segmentation.massp = "t1_space/segmentation/massp/ahead2sub_ants/massp2021-parcellation_decade-61to80_2ref.nii.gz";
 cfg.segmentation.synthseg = "t1_space/segmentation/synthseg_v2/synthseg.nii.gz";
 cfg.segmentation.synthstrip = "t1_space/segmentation/synthstrip/T1_brainmask_mask.nii.gz";
 cfg.segmentation.synthstrip_nocsf = "t1_space/segmentation/synthstrip/T1_brainmask_nocsf_mask.nii.gz";
 cfg.segmentation.freesurfer_dir = "t1_space/segmentation/freesurfer";
+cfg.segmentation.erosion_sfx = "_eroded";
 
 cfg.image.t1 = "t1_space/biascorrection_poly2/T1.nii.gz";
 cfg.image.t2 = "t1_space/biascorrection_poly2/T2.nii.gz";
@@ -71,13 +129,13 @@ cfg.basal_ganglia_rois = [
     "freesurfer_Accumbens_area" % Other subcortical regions using Freesurfer
 
     "dbsegment_GP"              % GP whole + subregions using DBSegment
-    "dbsegment_GPE"             % GP whole + subregions using DBSegment
-    "dbsegment_GPI"             % GP whole + subregions using DBSegment
+    "dbsegment_GPe"             % GP whole + subregions using DBSegment
+    "dbsegment_GPi"             % GP whole + subregions using DBSegment
 
     "massp_SN"                  % SN Area using MASSP
     "dbsegment_SN"              % SN (small) using DBSegment
-    "dbsegment_SNC"             % SN subregions using DBSegment
-    "dbsegment_SNR"             % SN subregions using DBSegment
+    "dbsegment_SNc"             % SN subregions using DBSegment
+    "dbsegment_SNr"             % SN subregions using DBSegment
 
     "dbsegment_STN"             % STN using DBSegment
 
@@ -132,11 +190,3 @@ cfg.(ex).ctx_rendering_fig = fullfile(cfg.outdir,...
     sprintf('visualization/cortex_surface_render_%s.fig', strrep(cfg.(ex).sub, "/","_")));
 
 % ------------------------------------------------------------------------
-% Code packages
-
-cfg.code.mrgrad = "/ems/elsc-labs/mezer-a/code/eliordrori_packages/mrGrad";
-cfg.code.boundedline = "/ems/elsc-labs/mezer-a/elior.drori/Documents/MATLAB/functions/kakearney-boundedline-pkg-38e849e/boundedline";
-cfg.code.vistasoft = "/ems/elsc-labs/mezer-a/elior.drori/Documents/MatlabDownloadedPackages/startup_packages/vistasoft-master/";
-cfg.code.afq = "/ems/elsc-labs/mezer-a/elior.drori/Documents/MatlabDownloadedPackages/startup_packages/AFQ-master";
-cfg.code.combat = "/ems/elsc-labs/mezer-a/elior.drori/Downloads/ComBatHarmonization-master/Matlab";
-

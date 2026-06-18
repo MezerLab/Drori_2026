@@ -4,6 +4,8 @@
 %
 %       mrGrad:           https://github.com/MezerLab/mrGrad
 %
+%       drori_ppmi_prep:  https://github.com/eliord/drori_ppmi_prep
+%
 % -------------------------------------------------------------------------
 % Optional dependencies:
 %
@@ -21,7 +23,7 @@
 %
 % -------------------------------------------------------------------------
 export_figures = 1;
-force_reanalysis = 0;
+force_reanalysis = 1;
 
 % Add Drori 2026 to path
 addpath(genpath(fileparts(which("run_drori2026"))));
@@ -33,7 +35,7 @@ addpath(genpath(fileparts(which("run_drori2026"))));
 % Add MATLAB dependencies
 cfg = drori2026_config();
 if isfield(cfg, 'code')
-  cellfun(@(x) addpath(genpath(cfg.code.(x))), fieldnames(cfg.code));  
+  cellfun(@(x) addpath(genpath(cfg.code.(x))), fieldnames(cfg.code));
 end
 
 %% Replicate Drori 2026 PPMI Preprocessing
@@ -42,6 +44,9 @@ end
 % Preprocessing
 % =========================================================================
 % Preprocessing done using PPMI_pipeline.m (from PPMI_DIR code)
+% A new preprocessing done using drori_ppmi_prep
+% (https://github.com/eliord/drori_ppmi_prep)
+
 
 %% Replicate Drori 2026 analyses and display items
 
@@ -67,7 +72,7 @@ supplementary_harmonization_validation(force_reanalysis);
 % > Supplementary Table 4 (Gradient statistics)
 % > Supplementary Table 5 (Posterior subregions)
 
-CortexRender = 1; % Optional cortex rendering visualization. Requires dependencies
+CortexRender = 0; % Optional cortex rendering visualization. Requires dependencies
 drori2026_figure2_gradients(export_figures, force_reanalysis, CortexRender);
 
 % =========================================================================
@@ -78,7 +83,7 @@ drori2026_figure2_gradients(export_figures, force_reanalysis, CortexRender);
 % > Table 2 (Correlation statistics)
 % > Figure 3 (SN, PP, PGPe associations with Motor Asym)
 % -------------------------------------------
-extra_visualization = 1;
+extra_visualization = 0;
 drori2026_figure3(export_figures, force_reanalysis, extra_visualization);
 
 % -----------------------------------------------

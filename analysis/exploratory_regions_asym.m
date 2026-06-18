@@ -49,13 +49,14 @@ roi_names = setdiff(roi_names,hypoth_rois, 'stable');
 % -------------------------------------------------------------------------
 % Also remove hypothesis ROIs from other segmentation methods
 hypoth_rois_extended = ["dbsegment_CA", "dbsegment_PU", "dbsegment_NAC", ...
+    "dbsegment_Caudate", "dbsegment_Putamen", "dbsegment_Nucleus_accumbens", ...
     "freesurfer_Accumbens", "freesurfer_Caudate", "freesurfer_Pallidum", "freesurfer_Putamen",...
     "massp_STN"];
 roi_names(contains(roi_names, hypoth_rois_extended)) = [];
 
 % -------------------------------------------------------------------------
 % Also remove ROIs duplicates from multiple segmentation sources
-roi_names_redundant = ["massp_RN", "dbsegment_THAL"];
+roi_names_redundant = ["massp_RN", "dbsegment_THAL", "dbsegment_Thalamus", "dbsegment_Lateral_ventricle", "freesurfer_Cerebral_Cortex"];
 roi_names(contains(roi_names,roi_names_redundant)) = [];
 
 % -------------------------------------------------------------------------
