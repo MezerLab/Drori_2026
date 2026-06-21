@@ -1,16 +1,20 @@
 function cfg = drori2026_config()
 
-% cfg = drori2026_config_new_prep();
+% Set paths in this configuration function or create an alternative
+% function and call it from here
+
+% cfg = alternative_config();
 % return
 
-
-PPMI_ROOT = "/ems/elsc-labs/mezer-a/Mezer-Lab/analysis/PPMI_trio/PPMI";
-STUDY_TABLES_ROOT = "/ems/elsc-labs/mezer-a/Mezer-Lab/analysis/PPMI_trio/Study";
-
+% Local PPMI Data Paths ---------------------------------------------------
+% These should be generated using drori_ppmi_prep python package
 PREP_ROOT = "/ems/elsc-labs/mezer-a/Mezer-Lab/analysis/PPMI_trio";
-COHORT_NAME = "trio";
-
+STUDY_TABLES_ROOT = "/ems/elsc-labs/mezer-a/Mezer-Lab/analysis/PPMI_trio/Study";
 ANALYSIS_OUT = fullfile(PREP_ROOT, "group_analysis/Drori2026_rep");
+
+if ~exist(PREP_ROOT, "dir")
+    error("Please set PREP_ROOT=/path/to/ppmi/preprocessed/data/directory/ in drori2026_config.m")
+end
 
 % Local MATLAB code dependencies ------------------------------------------
 cfg.code.mrgrad = "/ems/elsc-labs/mezer-a/code/eliordrori_packages/mrGrad";
@@ -20,10 +24,9 @@ cfg.code.afq = "/ems/elsc-labs/mezer-a/elior.drori/Documents/MatlabDownloadedPac
 cfg.code.combat = "/ems/elsc-labs/mezer-a/elior.drori/Downloads/ComBatHarmonization-master/Matlab";
 % -------------------------------------------------------------------------
 
+COHORT_NAME = "trio"; % unimportant
 cfg.dataset.cohort_name = COHORT_NAME;
 cfg.dataset.dir = PREP_ROOT;
-cfg.dataset.dicom = PPMI_ROOT;
-cfg.dataset.nifti = fullfile(PREP_ROOT, 'PPMI_nifti');
 cfg.dataset.analysis = fullfile(PREP_ROOT, 'PPMI_analysis');
 
 % -------------------------------------------------------------------------
@@ -38,7 +41,9 @@ cfg.dataset.mrgrad = fullfile(PREP_ROOT, "group_analysis/mrGrad");
 cfg.outdir = ANALYSIS_OUT;
 cfg.dpi = 300;
 
-cfg.study.nsd_curated_data = fullfile(STUDY_TABLES_ROOT,"Curated_Data_Cuts/PPMI_Curated_Data_Cut_Public_20251112.xlsx");
+if exist(STUDY_TABLES_ROOT, "dir")
+    cfg.study.nsd_curated_data = fullfile(STUDY_TABLES_ROOT,"Curated_Data_Cuts/PPMI_Curated_Data_Cut_Public_20251112.xlsx");
+end
 
 cfg.cohort.dir = fullfile(PREP_ROOT,"cohort_tables");
 cfg.cohort.calc_motor = fullfile(cfg.cohort.dir, "calculated", "ppmi_cohort_calc_motor.csv");
@@ -78,7 +83,6 @@ cfg.cohort.use_frozen_list = true; % use exact subject records as in Drori 2026
 
 % -------------------------------------------------------------------------
 
-
 cfg.segmentation.fsl = "t1_space/segmentation/fslfirst/first_all_fast_firstseg.nii.gz";
 cfg.segmentation.fslfirst = cfg.segmentation.fsl;
 cfg.segmentation.dbsegment = "t1_space/segmentation/dbsegment/T1.nii.gz";
@@ -97,6 +101,10 @@ cfg.image_raw.t1 = "t1_space/T1.nii.gz";
 cfg.image_raw.t2 = "t1_space/T2.nii.gz";
 cfg.image_raw.pd = "t1_space/PD.nii.gz";
 
+
+% -------------------------------------------------------------------------
+% Analysis ROIs specifications
+% -------------------------------------------------------------------------
 
 % Putamen
 cfg.putamen.segmentation = 'fsl';
@@ -120,8 +128,7 @@ cfg.gpe.mrgrad = fullfile(cfg.dataset.mrgrad,...
 cfg.sn.segmentation = 'massp';
 cfg.sn.labels = [5, 6];
 
-
-% Hypothesis Basla Gnaglia ROIs
+% Basal Ganglia ROIs
 cfg.basal_ganglia_rois = [
     "fslfirst_Putamen"          % Putamen using fslfirst (anatomically more correct)
 
@@ -143,14 +150,14 @@ cfg.basal_ganglia_rois = [
     "PGPe"                      % mrGrad GPe hotspot
 ];
 
-
-% ------------------------------------------------------------------------
+% -------------------------------------------------------------------------
 % example subject paths (for visualizations)
+% -------------------------------------------------------------------------
 
-% ----------------
-ex = "example1";
-% ----------------
-cfg.(ex).sub = "3105/2011-03-24_13_04_58.0"; % For Figure 2
+% --------------
+ex = "example1"; % For Figure 2
+% --------------
+cfg.(ex).sub = "3105/2011-03-24_13_04_58.0";
 cfg.(ex).image = cfg.image;
 
 image_fields = string(fieldnames(cfg.image))';
@@ -163,15 +170,15 @@ for seg=segmentation_fields
 end
 
 cfg.(ex).segmentation.fsl = regexprep(cfg.(ex).segmentation.fsl,...
-        '.nii.gz$','_noEdge.nii.gz'); % use eroded fsl first
+        '.nii.gz$', cfg.segmentation.erosion_sfx+'.nii.gz'); % use eroded fsl first
 
 cfg.(ex).ctx_rendering_fig = fullfile(cfg.outdir,...
     sprintf('visualization/cortex_surface_render_%s.fig', strrep(cfg.(ex).sub, "/","_")));
 
-% ----------------
-ex = "example2";
-% ----------------
-cfg.(ex).sub = "3112/2012-05-23_10_29_19.0"; % For figure 3
+% --------------
+ex = "example2"; % For figure 3
+% --------------
+cfg.(ex).sub = "3112/2012-05-23_10_29_19.0";
 cfg.(ex).image = cfg.image;
 
 image_fields = string(fieldnames(cfg.image))';
@@ -184,7 +191,7 @@ for seg=segmentation_fields
 end
 
 cfg.(ex).segmentation.fsl = regexprep(cfg.(ex).segmentation.fsl,...
-        '.nii.gz$','_noEdge.nii.gz'); % use eroded fsl first
+        '.nii.gz$', cfg.segmentation.erosion_sfx+'.nii.gz'); % use eroded fsl first
 
 cfg.(ex).ctx_rendering_fig = fullfile(cfg.outdir,...
     sprintf('visualization/cortex_surface_render_%s.fig', strrep(cfg.(ex).sub, "/","_")));
