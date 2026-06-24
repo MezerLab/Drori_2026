@@ -16,6 +16,9 @@ if ~exist(PREP_ROOT, "dir")
     error("Please set PREP_ROOT=/path/to/ppmi/preprocessed/data/directory/ in drori2026_config.m")
 end
 
+cfg = struct;
+cfg.descrip = "This is a configuration struct for https://github.com/eliord/Drori_2026";
+
 % Local MATLAB code dependencies ------------------------------------------
 cfg.code.mrgrad = "/ems/elsc-labs/mezer-a/code/eliordrori_packages/mrGrad";
 cfg.code.boundedline = "/ems/elsc-labs/mezer-a/elior.drori/Documents/MATLAB/functions/kakearney-boundedline-pkg-38e849e";
@@ -151,12 +154,12 @@ cfg.basal_ganglia_rois = [
 ];
 
 % -------------------------------------------------------------------------
-% example subject paths (for visualizations)
+% Example subject paths (for visualizations)
 % -------------------------------------------------------------------------
 
-% --------------
-ex = "example1"; % For Figure 2
-% --------------
+% ---------------------------
+ex = "example1"; % For Fig. 2
+% ---------------------------
 cfg.(ex).sub = "3105/2011-03-24_13_04_58.0";
 cfg.(ex).image = cfg.image;
 
@@ -175,9 +178,9 @@ cfg.(ex).segmentation.fsl = regexprep(cfg.(ex).segmentation.fsl,...
 cfg.(ex).ctx_rendering_fig = fullfile(cfg.outdir,...
     sprintf('visualization/cortex_surface_render_%s.fig', strrep(cfg.(ex).sub, "/","_")));
 
-% --------------
-ex = "example2"; % For figure 3
-% --------------
+% ---------------------------
+ex = "example2"; % For Fig. 3
+% ---------------------------
 cfg.(ex).sub = "3112/2012-05-23_10_29_19.0";
 cfg.(ex).image = cfg.image;
 
