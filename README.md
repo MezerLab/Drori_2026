@@ -1,8 +1,6 @@
 # Drori 2026
 
-MATLAB code for reproducing the analyses, figures, and tables for Drori et al. 2026.
-
-If you use this package, please cite:
+MATLAB code for reproducing the analyses, figures, and tables for Drori et al. 2026:
 
 ```text
 Drori E, Kurer N, Mezer AA.
