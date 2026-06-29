@@ -79,7 +79,7 @@ for jj = 1:length(MASKS)
         mask_erode = imerode(mask,strel('sphere',1));
         mask = single(mask & ~mask_erode);
     end
-    tmpdir = fullfile("/tmp",ex_sub.sub);
+    tmpdir = fullfile(tempdir, 'Drori_2026', strrep(ex_sub.sub, '/', '_'));
     if ~exist(tmpdir,'dir')
         mkdir(tmpdir);
     end

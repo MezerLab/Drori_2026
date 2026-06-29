@@ -67,6 +67,10 @@ cfg = drori2026_config();
 
 roi_names = fieldnames(ROI);
 nrois = length(roi_names);
+tmpdir = fullfile(tempdir, 'Drori_2026');
+if ~exist(tmpdir, 'dir')
+    mkdir(tmpdir);
+end
 
 % -------------------------------------------------------------------------
 % AC-PC transformation flag (true unless FSL is missing)
@@ -123,7 +127,7 @@ if ~exist(ctx_fig,'file')
 
         % apply transformation on synthseg
         synth_seg_in = synth_seg;
-        synth_seg_out = '/tmp/synthsegacpc.nii.gz';
+        synth_seg_out = [tempname(tmpdir), '.nii.gz'];
         cmd_apply = sprintf('flirt -in %s -ref %s -out %s -applyxfm -init %s -interp nearestneighbour',...
             synth_seg_in, mni, synth_seg_out, matfile);    
         [a,b]=system(cmd_apply);
@@ -131,7 +135,7 @@ if ~exist(ctx_fig,'file')
     end
 
     % create cortex mask from synthseg
-    ctx_nii = '/tmp/cortex_mask.nii.gz';
+    ctx_nii = [tempname(tmpdir), '.nii.gz'];
     cortex_mask(synth_seg,ctx_nii,'cerebellum',true,'hemisphere','right');
 
     % convert to positive strides
@@ -142,7 +146,7 @@ if ~exist(ctx_fig,'file')
     bs_seg = readFileNifti(char(synth_seg));
     bs_mask = zeros(size(bs_seg.data));
     bs_mask(ismember(bs_seg.data,[16,4,5,14,15,28])) = 1;
-    bs_mask_nii = '/tmp/bs_mask.nii.gz';
+    bs_mask_nii = [tempname(tmpdir), '.nii.gz'];
     dtiWriteNiftiWrapper(bs_mask,bs_seg.qto_xyz,bs_mask_nii);
 
     % convert to positive strides
@@ -206,7 +210,7 @@ for ii = 1:nrois
 
     % ROI segmentation --> ACPC
     if ACPC
-        ROI.(roiname).segmentation_path = '/tmp/segmentation_acpc.nii.gz';
+        ROI.(roiname).segmentation_path = [tempname(tmpdir), '.nii.gz'];
         seg_in = ROI.(roiname).segmentation_path_native;
         seg_out = ROI.(roiname).segmentation_path;
         cmd_apply = sprintf('flirt -in %s -ref %s -out %s -applyxfm -init %s -interp nearestneighbour',...
@@ -260,7 +264,7 @@ for ii = 1:nrois
 
         % mrGrad segmentation --> ACPC
         if ACPC
-            ROI.(roiname).mrgard.segmentation = '/tmp/mrgrad_seg_acpc.nii.gz';
+            ROI.(roiname).mrgard.segmentation = [tempname(tmpdir), '.nii.gz'];
             seg_in = ROI.(roiname).mrgard.segmentation_native;
             seg_out = ROI.(roiname).mrgard.segmentation;
             cmd_apply = sprintf('flirt -in %s -ref %s -out %s -applyxfm -init %s -interp nearestneighbour',...

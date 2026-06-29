@@ -1,0 +1,40 @@
+# Generated Drori 2026 outputs
+analysis_output/
+display_items/
+group_analysis/
+
+# MATLAB generated files and caches
+*.asv
+*.m~
+*.mat
+*.fig
+*.mex*
+*.mlappinstall
+*.prj
+slprj/
+codegen/
+
+# Exported figures and tables
+*.png
+*.tif
+*.tiff
+*.jpg
+*.jpeg
+*.pdf
+*.eps
+*.xlsx
+
+# Neuroimaging intermediates generated during visualization
+*.nii
+*.nii.gz
+
+# Local machine-specific configuration
+local_*.m
+*_local.m
+config/drori2026_config_mezerlab_local.m
+
+# OS/editor clutter
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

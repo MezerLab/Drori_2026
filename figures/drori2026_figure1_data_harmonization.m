@@ -359,14 +359,18 @@ for single_subject = [true, false]
             str1 = str1 + "_" + meta.ResearchGroup{1};
         end
     end
-    file_name = sprintf('/tmp/Figure1_%d.png',fignum_tmp);
+    if ~exist('tmp_files', 'var')
+        tmp_files = cell(1,2);
+    end
+    file_name = [tempname(tempdir), '.png'];
+    tmp_files{fignum_tmp} = file_name;
     exportgraphics(fig,file_name,Resolution=cfg.dpi,BackgroundColor="w");
     close(fig);
 
 end
 
-im1 = imread('/tmp/Figure1_1.png');
-im2 = imread('/tmp/Figure1_2.png');
+im1 = imread(tmp_files{1});
+im2 = imread(tmp_files{2});
 
 b = 150;
 im1([1:b, end-b:end],:,:) = [];

@@ -15,7 +15,7 @@ if ~force_reanalysis && exist(analysis_output, 'file')
     return
 end
 
-diarypath = '/tmp/output.txt';
+diarypath = fullfile(tempdir, sprintf('drori2026_gradient_%s.txt', lower(roiname)));
 diary(diarypath)   % Start recording
 fprintf(2, '=====================================================\n');
 fprintf(2, 'Computing Drori 2026 gradient analysis for %s\n', upper(roiname));
@@ -545,4 +545,3 @@ GradAnalysis.log = fileread(diarypath);
 
 % save results
 save(analysis_output, "GradAnalysis");
-

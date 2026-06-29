@@ -241,7 +241,6 @@ annotation(fig,'line',line_mrks{2,1}, line_mrks{2,2});
         img(:,y_ind_rm) = [];
     
         img = imrotate(img,90);
-        imwrite(img, sprintf('/tmp/%d.png',jj))
         nexttile(tld, tile_num);
         imshow(img,range(jj,:));
         title(img_names(jj), FontSize=FontSize.labels)
@@ -291,7 +290,7 @@ annotation(fig,'line',line_mrks{2,1}, line_mrks{2,2});
     % ---------------------------------------------------------------------
     % Export Regression Image with MRI Contrast inserts
     % ---------------------------------------------------------------------
-    file_name1 = "/tmp/fig_baseline_regression.png";
+    file_name1 = [tempname(tempdir), '.png'];
     exportgraphics(fig,file_name1,Resolution=cfg.dpi,BackgroundColor="w");
     close(fig);
 
@@ -319,7 +318,7 @@ annotation(fig,'line',line_mrks{2,1}, line_mrks{2,2});
     pause(.2)
     fig0.Position = fig_pos;
     pause(.2)
-    file_name2 = '/tmp/fig_slices.png';
+    file_name2 = [tempname(tempdir), '.png'];
     exportgraphics(fig0,file_name2,Resolution=cfg.dpi,BackgroundColor="w");
     close(fig0);
     
@@ -363,4 +362,3 @@ if Export
 
     fprintf("Figure %d saved in: %s\n", fignum, file_name);
 end
-

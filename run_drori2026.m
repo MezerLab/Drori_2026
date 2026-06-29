@@ -2,7 +2,7 @@
 % -------------------------------------------------------------------------
 % Dependencies:
 %
-%       mrGrad:           https://github.com/MezerLab/mrGrad
+%       mrGrad (v2):      https://github.com/MezerLab/mrGrad
 %
 %       drori_ppmi_prep:  https://github.com/eliord/drori_ppmi_prep
 %
@@ -23,10 +23,10 @@
 %
 % -------------------------------------------------------------------------
 export_figures = 1;
-force_reanalysis = 1;
+force_reanalysis = 0;
 
 % Add Drori 2026 to path
-addpath(genpath(fileparts(which("run_drori2026"))));
+addpath(genpath(fileparts(mfilename('fullpath'))));
 
 % ---------------------------------------------
 % ----- EDIT drori2026_config() IF NEEDED -----
@@ -35,7 +35,13 @@ addpath(genpath(fileparts(which("run_drori2026"))));
 % Add MATLAB dependencies
 cfg = drori2026_config();
 if isfield(cfg, 'code')
-  cellfun(@(x) addpath(genpath(cfg.code.(x))), fieldnames(cfg.code));
+    matlab_pkgs = fieldnames(cfg.code);
+    for jj = 1:numel(matlab_pkgs)
+        pkg = cfg.code.(matlab_pkgs{jj});
+        if ~isempty(pkg) && exist(pkg,'dir')
+            addpath(genpath(pkg));
+        end
+    end
 end
 
 %% Replicate Drori 2026 PPMI Preprocessing
@@ -83,7 +89,7 @@ drori2026_figure2_gradients(export_figures, force_reanalysis, CortexRender);
 % > Table 2 (Correlation statistics)
 % > Figure 3 (SN, PP, PGPe associations with Motor Asym)
 % -------------------------------------------
-extra_visualization = 1;
+extra_visualization = 0;
 drori2026_figure3(export_figures, force_reanalysis, extra_visualization);
 
 % -----------------------------------------------
@@ -121,5 +127,3 @@ drori2026_figure6(export_figures, force_reanalysis);
 % PD vs. HC PC1 difference
 % > Supplementary Figure 2 (MRI asymmetry PC1 score: PD vs. HC group test) 
 drori2026_supplementary_figure2(export_figures, force_reanalysis)
-
-

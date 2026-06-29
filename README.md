@@ -15,6 +15,16 @@ The main entry point is:
 run_drori2026
 ```
 
+## Public Release Setup
+
+1. Clone this repository and add it to your MATLAB path by running `run_drori2026` from the repository root.
+2. Install the required MATLAB dependencies listed below, especially `mrGrad`.
+3. Preprocess the PPMI data with `drori_ppmi_prep`: https://github.com/eliord/drori_ppmi_prep
+4. Edit [config/drori2026_config.m](config/drori2026_config.m) so local data roots and dependency paths point to your machine.
+5. Run `run_drori2026` from MATLAB.
+
+The repository does not include PPMI data, preprocessed images, segmentations, ROI tables, or generated analysis outputs.
+
 ## Repository Layout
 
 ```text
@@ -74,10 +84,10 @@ Optional:
 The optional Figure 2 cortex rendering is controlled in [run_drori2026.m](run_drori2026.m) by:
 
 ```matlab
-CortexRender = 1;
+CortexRender = 0;
 ```
 
-Set it to `0` if the rendering dependencies are unavailable.
+Set it to `1` only if the rendering dependencies are available.
 
 ## Running
 
@@ -94,6 +104,8 @@ Useful switches near the top of [run_drori2026.m](run_drori2026.m):
 ```matlab
 export_figures = 1;
 force_reanalysis = 0;
+CortexRender = 0;
+extra_visualization = 0;
 ```
 
 Set `force_reanalysis = 1` to regenerate cached `.mat` and `.csv` analysis outputs.
@@ -120,3 +132,15 @@ display_items/SupplementaryTables/
 
 - This code is project-specific reproduction code, not a general-purpose toolbox.
 - Preprocessing is not performed by this repository; it assumes the required NIfTI files, segmentations, ROI statistics, cohort tables, and mrGrad outputs are already present or can be generated from the configured inputs.
+
+## Citation
+
+If you use this code, cite:
+
+```text
+Drori E, Kurer N, Mezer AA.
+Sensorimotor basal ganglia circuit asymmetry explains lateralized motor dysfunction in early Parkinson's disease.
+bioRxiv. 2026. https://doi.org/10.64898/2026.03.16.711841
+```
+
+Please also cite PPMI and any external tools used in your run, including `drori_ppmi_prep`, `mrGrad`, ComBat, AFQ, VistaSoft, FSL, or MRtrix3 where applicable.

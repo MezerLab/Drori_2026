@@ -1,33 +1,43 @@
 function cfg = drori2026_config()
 
-% Set paths in this configuration function or create an alternative
-% function and call it from here
+% cfg = drori2026_config_mezerlab_local(); return
 
-% cfg = alternative_config();
-% return
+% =========================================================================
+% USER SETTINGS:
 
 % Local PPMI Data Paths ---------------------------------------------------
-% These should be generated using drori_ppmi_prep python package
-% PREP_ROOT = "/ems/elsc-labs/mezer-a/Mezer-Lab/analysis/PPMI_trio";
-% STUDY_TABLES_ROOT = "/ems/elsc-labs/mezer-a/Mezer-Lab/analysis/PPMI_trio/Study";
 
-PREP_ROOT = "/ems/elsc-labs/mezer-a/Mezer-Lab/analysis/PPMI_trio_py";
-STUDY_TABLES_ROOT = "/ems/elsc-labs/mezer-a/Mezer-Lab/analysis/PPMI_trio/Study";
+PREP_ROOT = [];         % Path to PPMI preprocessed data directory, generated with https://github.com/eliord/drori_ppmi_prep
+STUDY_TABLES_ROOT = []; % Optional. path to PPMI Study Tables directory
+
+% Local MATLAB code dependencies ------------------------------------------
+
+MRGRAD_PKG = [];        % Path to mrGrad MATLAB package (https://github.com/MezerLab/mrGrad)
+BOUNDEDLINE_PKG = [];   % Optional. Path to boundedline MATLAB package (https://www.mathworks.com/matlabcentral/fileexchange/27485-boundedline-m)
+VISTASOFT_PKG = [];     % Optional. Path to VistaSoft MATLAB package (https://github.com/vistalab/vistasoft)
+AFQ_PKG = [];           % Optional. Path to AFQ MATLAB package (https://github.com/yeatmanlab/afq)
+COMBAT_PKG = [];        % Optional. Path to ComBat MATLAB package (https://github.com/Jfortin1/ComBatHarmonization)
+
+% =========================================================================
+
 ANALYSIS_OUT = fullfile(PREP_ROOT, "group_analysis/Drori2026_rep");
 
-if ~exist(PREP_ROOT, "dir")
+if isempty(PREP_ROOT) || ~exist(PREP_ROOT, "dir")
     error("Please set PREP_ROOT=/path/to/ppmi/preprocessed/data/directory/ in drori2026_config.m")
+end
+if (isempty(MRGRAD_PKG) || ~exist(MRGRAD_PKG, "dir")) && isempty(which('mrGrad'))
+    error("Please set MRGRAD_PKG in drori2026_config.m or add mrGrad to path (download: https://github.com/MezerLab/mrGrad)")
 end
 
 cfg = struct;
 cfg.descrip = "This is a configuration struct for https://github.com/eliord/Drori_2026";
 
 % Local MATLAB code dependencies ------------------------------------------
-cfg.code.mrgrad = "/ems/elsc-labs/mezer-a/code/eliordrori_packages/mrGrad";
-cfg.code.boundedline = "/ems/elsc-labs/mezer-a/elior.drori/Documents/MATLAB/functions/kakearney-boundedline-pkg-38e849e";
-cfg.code.vistasoft = "/ems/elsc-labs/mezer-a/elior.drori/Documents/MatlabDownloadedPackages/startup_packages/vistasoft-master/";
-cfg.code.afq = "/ems/elsc-labs/mezer-a/elior.drori/Documents/MatlabDownloadedPackages/startup_packages/AFQ-master";
-cfg.code.combat = "/ems/elsc-labs/mezer-a/elior.drori/Downloads/ComBatHarmonization-master/Matlab";
+cfg.code.mrgrad = MRGRAD_PKG;
+cfg.code.boundedline = BOUNDEDLINE_PKG;
+cfg.code.vistasoft = VISTASOFT_PKG;
+cfg.code.afq = AFQ_PKG;
+cfg.code.combat = COMBAT_PKG;
 % -------------------------------------------------------------------------
 
 COHORT_NAME = "trio"; % unimportant
