@@ -8,7 +8,8 @@ Sensorimotor basal ganglia circuit asymmetry explains lateralized motor dysfunct
 bioRxiv. 2026. https://doi.org/10.64898/2026.03.16.711841
 ```
 
-The repository assumes that PPMI preprocessing and ROI-statistic extraction have already been completed. The main entry point is:
+The repository assumes that PPMI preprocessing and ROI-statistic extraction have already been completed, using the python-based package `https://github.com/eliord/drori_ppmi_prep`.
+The main entry point is:
 
 ```matlab
 run_drori2026
