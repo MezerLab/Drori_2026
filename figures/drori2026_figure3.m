@@ -91,8 +91,6 @@ for jj = 1:n_models
 
     models{jj} = mdl;
 end
-% COHORT COMMENT (N =...)
-% h.fig_footer = ppmi_fig_cohort_comment(t0,unique(t0.Visit));
 
 % -------------------------------------------------------------------------
 % Figure Adjustments
@@ -157,25 +155,6 @@ if any(~sig)
     arrayfun(@(x) set(x,'Color', [.3 .3 .3]), h.stat_summary(~sig));
 end
 
-% % add p value legend to image footer
-% max_sig_p = max(pvalues_corr(sig));
-% 
-% exp10 = ceil(log10(max_sig_p)); % exponent for the ceiling power of 10
-% p_upper = 10^exp10; % compute 10^exp10
-% 
-% if max_sig_p< 0.5*p_upper
-%     p_upper = 0.5*p_upper;
-% end
-
-% % Update Footer Note
-% h.fig_footer.String = h.fig_footer.String + ...
-%     sprintf("; All p_{FDR} < %.1g unless noted n.s. (p_{FDR} > 0.05)", p_upper);
-% h.fig_footer.FontSize = FontSize.axes;
-% disp(h.fig_footer.String);
-% h.fig_footer.Position(1) = 0.3;
-% % delete(h.fig_footer);
-
-
 % Remove unnecessary y labels
 tld_specs.GridSize = h.tiledlayout.GridSize;
 tld_specs.TileSpacing = h.tiledlayout.TileSpacing;
@@ -211,7 +190,6 @@ annotation(fig,'line',line_mrks{2,1}, line_mrks{2,2});
     % -------------------------------------------------------------------------
     % T1w, T2w, PDw slice insets
     % -------------------------------------------------------------------------
-    % from /ems/elsc-labs/mezer-a/code/elior/Projects/PPMI_2024/modules/data_summary/data_summary.m
     
     ex_sub = "example2";
     files = arrayfun(@(x) cfg.(ex_sub).image.(x), img_names_short(:));

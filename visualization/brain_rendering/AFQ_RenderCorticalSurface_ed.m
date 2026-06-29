@@ -1,4 +1,6 @@
 function [p, msh, lightH] = AFQ_RenderCorticalSurface_ed(cortex, varargin)
+% Modified from AFQ_RenderCorticalSurface in AFQ.
+% Distributed under AFQ's GNU GPL license terms.
 % Render the cortical surface from a binary segmentation image
 %
 % [p, msh, lightH] = AFQ_RenderCorticalSurface(cortex, 'param', value ...)

@@ -1,9 +1,6 @@
 function drori2026_figure1_data_harmonization(Export)
 % drori2026_data_harmonization
 
-% Figure 1: Normalization (fig1 for within, fig2 for between) - one axes for all images
-% open /ems/elsc-labs/mezer-a/code/elior/Projects/PPMI_dataset/analysis/harmonization_qc/image_harmonization_main.m
-
 Export = exist("Export", "var") && ~isempty(Export) && Export;
 
 cfg = drori2026_config();

@@ -1,4 +1,6 @@
 function msh = AFQ_meshCreate_ed(im, varargin)
+% Modified from AFQ_meshCreate in AFQ.
+% Distributed under AFQ's GNU GPL license terms.
 % Create a mesh structure and build a 3d mesh from a nifti image
 %
 % msh = AFQ_meshCreate(im)
