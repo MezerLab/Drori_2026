@@ -1,6 +1,14 @@
 # Drori 2026
 
-MATLAB code for reproducing the analyses, figures, and tables for the Drori 2026 PPMI basal ganglia MRI asymmetry study.
+MATLAB code for reproducing the analyses, figures, and tables for Drori et al. 2026.
+
+If you use this package, please cite:
+
+```text
+Drori E, Kurer N, Mezer AA.
+Sensorimotor basal ganglia circuit asymmetry explains lateralized motor dysfunction in early Parkinson’s disease.
+bioRxiv. 2026. https://doi.org/10.64898/2026.03.16.711841
+```
 
 The repository assumes that PPMI preprocessing and ROI-statistic extraction have already been completed. The main entry point is:
 

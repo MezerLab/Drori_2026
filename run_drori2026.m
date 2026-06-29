@@ -83,7 +83,7 @@ drori2026_figure2_gradients(export_figures, force_reanalysis, CortexRender);
 % > Table 2 (Correlation statistics)
 % > Figure 3 (SN, PP, PGPe associations with Motor Asym)
 % -------------------------------------------
-extra_visualization = 0;
+extra_visualization = 1;
 drori2026_figure3(export_figures, force_reanalysis, extra_visualization);
 
 % -----------------------------------------------

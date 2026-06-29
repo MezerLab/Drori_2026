@@ -8,7 +8,10 @@ function cfg = drori2026_config()
 
 % Local PPMI Data Paths ---------------------------------------------------
 % These should be generated using drori_ppmi_prep python package
-PREP_ROOT = "/ems/elsc-labs/mezer-a/Mezer-Lab/analysis/PPMI_trio";
+% PREP_ROOT = "/ems/elsc-labs/mezer-a/Mezer-Lab/analysis/PPMI_trio";
+% STUDY_TABLES_ROOT = "/ems/elsc-labs/mezer-a/Mezer-Lab/analysis/PPMI_trio/Study";
+
+PREP_ROOT = "/ems/elsc-labs/mezer-a/Mezer-Lab/analysis/PPMI_trio_py";
 STUDY_TABLES_ROOT = "/ems/elsc-labs/mezer-a/Mezer-Lab/analysis/PPMI_trio/Study";
 ANALYSIS_OUT = fullfile(PREP_ROOT, "group_analysis/Drori2026_rep");
 
@@ -93,12 +96,12 @@ cfg.segmentation.massp = "t1_space/segmentation/massp/ahead2sub_ants/massp2021-p
 cfg.segmentation.synthseg = "t1_space/segmentation/synthseg_v2/synthseg.nii.gz";
 cfg.segmentation.synthstrip = "t1_space/segmentation/synthstrip/T1_brainmask_mask.nii.gz";
 cfg.segmentation.synthstrip_nocsf = "t1_space/segmentation/synthstrip/T1_brainmask_nocsf_mask.nii.gz";
-cfg.segmentation.freesurfer_dir = "t1_space/segmentation/freesurfer";
+cfg.segmentation.freesurfer_dir = "t1_space/segmentation/freesurfer/t1_space_outputs";
 cfg.segmentation.erosion_sfx = "_eroded";
 
-cfg.image.t1 = "t1_space/biascorrection_poly2/T1.nii.gz";
-cfg.image.t2 = "t1_space/biascorrection_poly2/T2.nii.gz";
-cfg.image.pd = "t1_space/biascorrection_poly2/PD.nii.gz";
+cfg.image.t1 = "t1_space/mri_unbias_deg2/T1.nii.gz";
+cfg.image.t2 = "t1_space/mri_unbias_deg2/T2.nii.gz";
+cfg.image.pd = "t1_space/mri_unbias_deg2/PD.nii.gz";
 
 cfg.image_raw.t1 = "t1_space/T1.nii.gz";
 cfg.image_raw.t2 = "t1_space/T2.nii.gz";
