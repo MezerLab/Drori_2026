@@ -8,7 +8,7 @@ Sensorimotor basal ganglia circuit asymmetry explains lateralized motor dysfunct
 bioRxiv. 2026. https://doi.org/10.64898/2026.03.16.711841
 ```
 
-The repository assumes that PPMI preprocessing and ROI-statistic extraction have already been completed, using the python-based package `https://github.com/eliord/drori_ppmi_prep`.
+The repository assumes that PPMI preprocessing and ROI-statistic extraction have already been completed, using the python-based package `https://github.com/MezerLab/drori_ppmi_prep`.
 The main entry point is:
 
 ```matlab
@@ -19,8 +19,9 @@ run_drori2026
 
 1. Clone this repository and add it to your MATLAB path by running `run_drori2026` from the repository root.
 2. Install the required MATLAB dependencies listed below, especially `mrGrad`.
-3. Preprocess the PPMI data with `drori_ppmi_prep`: https://github.com/eliord/drori_ppmi_prep
-4. Edit [config/drori2026_config.m](config/drori2026_config.m) so local data roots and dependency paths point to your machine.
+3. Preprocess the PPMI data with `drori_ppmi_prep`: https://github.com/MezerLab/drori_ppmi_prep
+4. Edit [config/drori2026_config.m](config/drori2026_config.m) so local da
+ta roots and dependency paths point to your machine.
 5. Run `run_drori2026` from MATLAB.
 
 The repository does not include PPMI data, preprocessed images, segmentations, ROI tables, or generated analysis outputs.
